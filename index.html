@@ -44,8 +44,8 @@ h1{font:600 20px/1.1 "Inter Tight",system-ui,sans-serif}
 nav{display:flex;gap:4px}nav a{color:var(--hink);text-decoration:none;padding:9px 10px;min-height:44px;border-radius:8px;font-weight:600}nav a[aria-current]{background:var(--hink);color:var(--hbg)}nav a{border-radius:12px}
 #odo{all:unset;cursor:pointer;display:block;margin-top:18px}#odo:focus-visible{outline:3px solid var(--yel);outline-offset:6px}
 .drum{display:flex;gap:4px;align-items:flex-end;font:700 clamp(40px,12vw,68px)/1 "Inter Tight",system-ui,sans-serif}
-.drum i{font-style:normal;width:1em;text-align:center;padding:.14em 0;border-radius:10px;background:linear-gradient(var(--d1),var(--d2));border:1px solid var(--db);box-shadow:0 6px 16px #0003;font-variant-numeric:tabular-nums}
-.drum b{font-size:20px;padding:0 0 8px 6px}
+.drum i{position:relative;overflow:hidden;font-style:normal;width:1em;text-align:center;padding:.14em 0;border-radius:12px;background:linear-gradient(160deg,color-mix(in srgb,var(--hink) 18%,transparent),color-mix(in srgb,var(--hink) 4%,transparent));border:1px solid color-mix(in srgb,var(--hink) 24%,transparent);-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%);box-shadow:inset 0 1px 0 #ffffff59,0 10px 24px #0000002e;font-variant-numeric:tabular-nums}.drum i::before{content:"";position:absolute;left:0;right:0;top:0;height:48%;background:linear-gradient(#ffffff2e,#ffffff05);pointer-events:none}.drum b{padding:4px 10px;margin:0 0 6px 6px;border-radius:99px;font-size:16px;background:color-mix(in srgb,var(--hink) 12%,transparent);border:1px solid color-mix(in srgb,var(--hink) 22%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
 #onote{margin:10px 0 0;color:var(--hmut)}
 .road{overflow-x:auto;margin-top:14px}.lane{display:flex;align-items:flex-end;min-width:max-content;padding:0 16px;max-width:none;position:relative}
 .lane::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(90deg,#ffffff70 0 26px,transparent 26px 52px) 0 12px/100% 2px no-repeat,var(--road)}
@@ -55,8 +55,13 @@ nav{display:flex;gap:4px}nav a{color:var(--hink);text-decoration:none;padding:9p
 .sign span b{display:block;font-size:17px}.sign.over span,.sign.soon span{background:var(--amb)}
 .sign::after{content:"";width:4px;min-height:20px;flex:1;background:#3a4354}
 @media(max-width:560px){nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--hbg) 88%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around}nav a{flex:1;text-align:center}body{padding-bottom:150px}}
-#add{position:fixed;z-index:6;right:16px;bottom:20px;min-height:54px;padding-inline:22px;border-radius:27px;box-shadow:0 3px 12px #0005}
-@media(max-width:560px){#add{bottom:74px}}
+#fab{position:fixed;z-index:7;right:16px;bottom:20px;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+#add{width:62px;height:62px;min-height:0;padding:0;border:0;border-radius:50%;background:linear-gradient(135deg,#2563eb,#22b8cf);color:#fff;box-shadow:0 10px 26px #2563eb66,inset 0 1px 0 #ffffff66;transition:transform .2s}#add:active{transform:scale(.94)}#add svg{width:28px;height:28px;transition:transform .25s}#add[aria-expanded=true] svg{transform:rotate(45deg)}
+.fm{display:flex;flex-direction:column;align-items:flex-end;gap:10px}.fm button{gap:10px;border-radius:99px;padding:6px 18px 6px 6px;min-height:50px;background:color-mix(in srgb,var(--field) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);box-shadow:0 10px 24px #0003;font-size:16px;animation:pop .22s both}.fm button:nth-child(2){animation-delay:.04s}.fm button:nth-child(3){animation-delay:.08s}
+.fm i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--grad);color:#fff}.fm i svg{width:19px;height:19px}.fm button:nth-child(2) i{background:linear-gradient(135deg,#f59e0b,#ef4444)}.fm button:nth-child(3) i{background:linear-gradient(135deg,#10b981,#0ea5e9)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.92)}}
+#fov{position:fixed;inset:0;z-index:6;background:#05070b66;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+@media(max-width:560px){#fab{bottom:80px}}
 </style>
 <header>
  <div class="photo" aria-hidden="true"></div>
@@ -136,7 +141,7 @@ main{padding-top:24px}section>h2{margin-bottom:4px}
  </div>
 </section>
 </main>
-<button id="add" class="pri" type="button">Log a service</button>
+<div id="fov" hidden></div><div id="fab"><div class="fm" id="fmenu" hidden><button type="button" data-a="svc"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5a4.5 4.5 0 0 0 5.9 5.9l-9.6 9.6a2.1 2.1 0 0 1-3-3l9.6-9.6"/><path d="M14.5 5.5l2-2 4 4-2 2"/></svg></i>Log a service</button><button type="button" data-a="fuel"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M4 20h11M14 9h2l2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M7 8h5"/></svg></i>Add fill-up</button><button type="button" data-a="odo"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16a8 8 0 1 1 16 0"/><path d="M12 16l4-5"/><circle cx="12" cy="16" r="1.5"/></svg></i>Update odometer</button></div><button id="add" type="button" aria-expanded="false" aria-controls="fmenu" aria-label="Add something"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
 
 <style>
 dialog{border:1px solid var(--line);border-radius:22px;padding:20px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#05070bb8;backdrop-filter:blur(4px)}
@@ -270,7 +275,7 @@ function theme(m,save){tm=TM.includes(m)?m:'auto';const r=document.documentEleme
  const b=$('thm');b.querySelector('svg').innerHTML=TI[tm];b.querySelector('span').textContent=tm[0].toUpperCase()+tm.slice(1);b.setAttribute('aria-label','Theme: '+tm+'. Tap to change.');if(save)try{localStorage.setItem(TK,tm)}catch(x){}}
 theme(tm);$('thm').onclick=()=>theme(TM[(TM.indexOf(tm)+1)%3],1);
 const VIEWS=['due','fuel','history','costs'];
-function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'due';VIEWS.forEach(x=>$('v-'+x).hidden=x!=v);document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('add').textContent=v=='fuel'?'Add fill-up':'Log a service'}
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'due';VIEWS.forEach(x=>$('v-'+x).hidden=x!=v);document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'))}
 addEventListener('hashchange',()=>{route();scrollTo(0,0)});
 
 function toast(t,u){clearTimeout(tmr);undo=u||null;$('tt').textContent=t;$('tu').hidden=!u;$('toast').hidden=false;tmr=setTimeout(()=>$('toast').hidden=true,u?9000:4000)}
@@ -304,7 +309,8 @@ function openO(){const n=reads().length>1&&rate()!=car?.kmPerMonth;setV({'o-km':
 $('fO').onsubmit=async v=>{v.preventDefault();if(await safe(()=>saveOdo(num($('o-km').value),iso(today()),num($('o-rate').value)))){$('dO').close();toast('Odometer updated.')}};
 const oil=x=>safe(()=>db.doc('car/main').set({...(car||{}),oilL:Math.max(0,Math.round(((car?.oilL||0)+x)*2)/2)}));
 $('om').onclick=()=>car&&oil(-.5);$('op').onclick=()=>car&&oil(.5);
-$('odo').onclick=openO;$('add').onclick=()=>location.hash=='#fuel'?openF():openE();
+$('odo').onclick=openO;const fab=o=>{$('fmenu').hidden=$('fov').hidden=!o;$('add').setAttribute('aria-expanded',o)};$('add').onclick=()=>fab($('fmenu').hidden);$('fov').onclick=()=>fab(false);addEventListener('keydown',e=>{if(e.key=='Escape')fab(false)});
+$('fmenu').onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;fab(false);({svc:()=>openE(),fuel:()=>openF(),odo:openO})[b.dataset.a]()};
 function fcalc(){const c=num($('f-cost').value),l=num($('f-l').value),p=num($('f-p').value);$('f-calc').textContent=!p?'':c!=null&&l==null?'About '+(c/p).toFixed(1)+' litres.':l!=null&&c==null?'About '+nf(l*p)+' QAR.':''}
 function openF(f){editF=f?.id||null;$('dFt').textContent=f?'Edit fill-up':'Add fill-up';const o=estOdo();
  setV({'f-km':f?.km,'f-cost':f?.cost,'f-l':f?.litres,'f-p':f?f.price:priceFor(ym(iso(today()))).toFixed(2),'f-date':f?f.date:iso(today())});
@@ -335,12 +341,6 @@ const LDB={doc:p=>({set:async v=>{D[p]=JSON.parse(JSON.stringify(v));fire()},upd
 const DL={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:/\.ics$/.test(filename)?'text/calendar':/\.csv$/.test(filename)?'text/csv':'application/json'})),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
 $('bk').onclick=()=>DL.save({filename:'LC-2010-backup-'+iso(today())+'.json',data:JSON.stringify(D)});
 $('rs').onchange=async v=>{const f=v.target.files[0];v.target.value='';if(!f)return;try{const x=JSON.parse(await f.text());if(!x||typeof x!='object'||!Object.keys(x).some(k=>k.startsWith('entries/')))throw 0;const old=D;D=x;fire();toast('Backup restored.',async()=>{D=old;fire()})}catch(e){toast('That file is not a backup from this app.')}};
-fetch('prices.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j!='object')return;let ch=0;for(const[k,v]of Object.entries(j)){if(!/^\d{4}-\d{2}$/.test(k)||!(+v>0))continue;const c=D['prices/'+k];if(c?.manual||c?.price==+v)continue;D['prices/'+k]={price:+v,source:'official'};ch=1}if(ch)fire()}).catch(()=>{});
-fetch('prices.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j!='object')return;let ch=0;for(const[k,v]of Object.entries(j)){if(!/^\d{4}-\d{2}$/.test(k)||!(+v>0))continue;const c=D['prices/'+k];if(c?.manual||c?.price==+v)continue;D['prices/'+k]={price:+v,source:'official'};ch=1}if(ch)fire()}).catch(()=>{});
-fetch('prices.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j!='object')return;let ch=0;for(const[k,v]of Object.entries(j)){if(!/^\d{4}-\d{2}$/.test(k)||!(+v>0))continue;const c=D['prices/'+k];if(c?.manual||c?.price==+v)continue;D['prices/'+k]={price:+v,source:'official'};ch=1}if(ch)fire()}).catch(()=>{});
-fetch('prices.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j!='object')return;let ch=0;for(const[k,v]of Object.entries(j)){if(!/^\d{4}-\d{2}$/.test(k)||!(+v>0))continue;const c=D['prices/'+k];if(c?.manual||c?.price==+v)continue;D['prices/'+k]={price:+v,source:'official'};ch=1}if(ch)fire()}).catch(()=>{});
-fetch('prices.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j!='object')return;let ch=0;for(const[k,v]of Object.entries(j)){if(!/^\d{4}-\d{2}$/.test(k)||!(+v>0))continue;const c=D['prices/'+k];if(c?.manual||c?.price==+v)continue;D['prices/'+k]={price:+v,source:'official'};ch=1}if(ch)fire()}).catch(()=>{});
-fetch('prices.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j!='object')return;let ch=0;for(const[k,v]of Object.entries(j)){if(!/^\d{4}-\d{2}$/.test(k)||!(+v>0))continue;const c=D['prices/'+k];if(c?.manual||c?.price==+v)continue;D['prices/'+k]={price:+v,source:'official'};ch=1}if(ch)fire()}).catch(()=>{});
 fetch('prices.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j!='object')return;let ch=0;for(const[k,v]of Object.entries(j)){if(!/^\d{4}-\d{2}$/.test(k)||!(+v>0))continue;const c=D['prices/'+k];if(c?.manual||c?.price==+v)continue;D['prices/'+k]={price:+v,source:'official'};ch=1}if(ch)fire()}).catch(()=>{});
 function sync(){
  const bad=x=>{console.error(x);if(!got.entries)$('onote').textContent='Your log could not be loaded. Check your connection and reopen the page.'};
