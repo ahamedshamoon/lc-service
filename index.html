@@ -287,10 +287,10 @@ $('fF').onsubmit=async v=>{v.preventDefault();
  if(c==null&&l==null){$('f-cost').setCustomValidity('Enter what you paid or the litres.');$('f-cost').reportValidity();return}
  if(l==null)l=c/p;if(c==null)c=l*p;
  const id=editF||nid('f'),d={date,km,litres:Math.round(l*100)/100,cost:Math.round(c*100)/100,price:p,full:$('f-full').checked},k=ym(date);
- if(await safe(async()=>{await db.doc('fuel/'+id).set(d);if(prices[k]==null||Math.abs(prices[k]-p)>.001)await db.doc('prices/'+k).set({price:p});if(!last()||(km>last().km&&date>=last().date))await saveOdo(km,date)})){$('dF').close();toast('Fill-up saved. Odometer updated too.')}};
+ if(await safe(async()=>{await db.doc('fuel/'+id).set(d);if(prices[k]==null||Math.abs(prices[k]-p)>.001)await db.doc('prices/'+k).set({price:p,manual:true});if(!last()||(km>last().km&&date>=last().date))await saveOdo(km,date)})){$('dF').close();toast('Fill-up saved. Odometer updated too.')}};
 $('f-del').onclick=async()=>{const f=fuel.find(x=>x.id==editF);if(f&&await safe(()=>db.doc('fuel/'+f.id).delete())){$('dF').close();toast('Fill-up deleted.',()=>db.doc('fuel/'+f.id).set(strip(f)))}};
 $('setp').onclick=()=>{const k=ym(iso(today()));setV({'r-m':k,'r-p':priceFor(k).toFixed(2)});$('dR').showModal()};
-$('fR').onsubmit=async v=>{v.preventDefault();if(await safe(()=>db.doc('prices/'+$('r-m').value).set({price:num($('r-p').value)}))){$('dR').close();toast('Price saved.')}};$('newplan').onclick=()=>openP();
+$('fR').onsubmit=async v=>{v.preventDefault();if(await safe(()=>db.doc('prices/'+$('r-m').value).set({price:num($('r-p').value),manual:true}))){$('dR').close();toast('Price saved.')}};$('newplan').onclick=()=>openP();
 $('q').oninput=drawHist;$('fc').onchange=drawHist;
 document.addEventListener('click',v=>{const t=v.target.closest('[data-x],[data-e],[data-p],[data-done],[data-f],[data-fu]');if(!t)return;const D=t.dataset;
  if('x'in D)t.closest('dialog').close();else if(D.e)openE(ents.find(e=>e.id==D.e));else if(D.p)openP(plans.find(p=>p.id==D.p));else if(D.done)openE(null,D.done);else if(D.fu)openF(fuel.find(f=>f.id==D.fu));else if(D.f){$('fc').value=D.f;$('q').value='';drawHist();location.hash='history'}});
@@ -307,6 +307,7 @@ const LDB={doc:p=>({set:async v=>{D[p]=JSON.parse(JSON.stringify(v));fire()},upd
 const DL={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:/\.ics$/.test(filename)?'text/calendar':/\.csv$/.test(filename)?'text/csv':'application/json'})),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
 $('bk').onclick=()=>DL.save({filename:'LC-2010-backup-'+iso(today())+'.json',data:JSON.stringify(D)});
 $('rs').onchange=async v=>{const f=v.target.files[0];v.target.value='';if(!f)return;try{const x=JSON.parse(await f.text());if(!x||typeof x!='object'||!Object.keys(x).some(k=>k.startsWith('entries/')))throw 0;const old=D;D=x;fire();toast('Backup restored.',async()=>{D=old;fire()})}catch(e){toast('That file is not a backup from this app.')}};
+fetch('prices.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j!='object')return;let ch=0;for(const[k,v]of Object.entries(j)){if(!/^\d{4}-\d{2}$/.test(k)||!(+v>0))continue;const c=D['prices/'+k];if(c?.manual||c?.price==+v)continue;D['prices/'+k]={price:+v,source:'official'};ch=1}if(ch)fire()}).catch(()=>{});
 function sync(){
  const bad=x=>{console.error(x);if(!got.entries)$('onote').textContent='Your log could not be loaded. Check your connection and reopen the page.'};
  const t=setTimeout(()=>bad('timeout'),10000);
