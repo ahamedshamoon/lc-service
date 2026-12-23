@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LC 2010 service log</title>
+<meta name="claude:search" content="A car maintenance and fuel tracker app for one vehicle. It logs fill-ups and shows monthly fuel spend and litres per 100 km. It shows the odometer, which services are overdue or coming up by km and by date, a searchable history of repairs, and costs by year and type. The owner logs each service, which resets its reminder. Maroon and white, with a road of upcoming service signs. Also known as a vehicle service book or car expense tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="LC Service"><meta name="theme-color" content="#7a1233"><link rel="apple-touch-icon" href="data:image/png;base64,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"><link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAIdklEQVR4Xu3de1BU5x3GcRb2wgKCglwsEMWCRVCLSCUpQhxL1FqMtIkxJnWaSK42NeO043hpa6cZ2piYNom1bYymKdGqobHGS6tDzLQJJGrAKwrYygaiEpGLFXZhuW2H/uHIuqvvbwHlwPfz9/vu5bzPPhzOnnNWtyp4ihfgijebBe4QDhAOyNEcoDkgR3OA5oAczQGaA3I0B2gOyNEcoDkgR3OA5oAczQGaA3I0B2gOyNEcoDkgR3OA5oAczQGaA3I0B2gOyNEcoDkgR3OA5oAczQGaA3I0B2gOyNEcoDkgR3OA5oAczQGaA3I0B2gOyNEcoDkgR3OA5oAczQGaA3I0B9zSs236lo/REJEQF5kUHxo3JigyIigyPCAsxGj21ZtNBl9TV0dnR1u7vdlqrWtsrq1vsJyvO1ddU1px8WSFvcnat6+k9wZEOJYdfm9k7GiVN1NbXvla2kMqI2+zsPix8bPS42emRyUn+hgN7p7dx+jtYzSYAvwCI0KvH+NwOC4cLztbUFhRUHTh2BmHw3GbX79LAyIc2mX090uaP3vq4w+OmjCuN+9Cp9NFTU6ImpwwY/lT1rrG0vc/OPRWfm15ZW8es/cIh4eMfua0Zx+Z9twi38AADx/CDf+RI1Jz5qfmzLcUlRza9O6Zv/+zq6Ozb59CEeHwRPLDWTPX/GhYWIgnk5XFpE2JSZuy6f6nLUUlypP6EuGQCQgNzn71p+NnZ8imaRPhEIhKTlz0l98GhAYL5mgZxzlUJWbNeGLPxqGTDC8vmkPNxOz7FryZq/MeWp+lofVuPTMu85vz//jCUEsGzXFroXFjFv5prY/Bk52zrs6uzz8pqSwsuXDsTL3lvLWuoc3WovP2NviazCMCA0eFBY+OHDVhXOTkhOiUiZ49Rb/y5D0PHQZf08K3XjT6maVv2dbw36I/bC1+Z1fz5YYb5nZ2trW3Xm1urLpYdej4sR37vLy6j5p8NeMbkx6YPf7bGQazr/Tp+gnhuJlZv1ganhAr3fSf5f1t/5rXWq82q09ss7WU7f+obP9H5uGBKYuy73lyQVBkuPr0fsI+h1vhCbGpi+eLtnt7S+v2nJW7luWKknG9litXP16f90pK9t4VL7tqnduK5nAr69c/8fYRfHjaW+1/XrDUUnS09wvY2db+6Zs7jm7fm7ni6a6Ojt4/oGcIh2t3TZ00dlqK+jZ1OBw7nljVJ8m4xt5k3bf6N+qvoc8JPhlDyrQl3xe938LfvVP2j3+Jpgx8hMOFwIjQ8XOmqy9ew+cXDr74hvp4rSAcLiTOnSHa2yjI3dDeatfKkqsjHC7D8S31LdhgOV/6/gfq4zWEcDgz+vuNvjtJfQmPbtvT1dmlPl5DCIezqMkJor8pJ3Ye0NB6ixAOZ9EpE9W3YGPVxQbLefXx2kI4nEVIjpdbPu2DQ14DFuFwNvyuUeqr9eXpf6sP1hzCcUM4ogXhqPtPleaWXB3hcCY6p7zpy8vq21pzCEcPepNRdMZX8+VGzS25OsLRg8FPdqJNh30QHhi9hnD0bA6jUf2D5eXV/d26aLy2EI4eOttli32Ta6YHAcLRQ7utVbSoepNJNF5bCEfPcLTaHV2CL0r8Rw7X1nqLEA5nojM3nW6zMcgQDmeN1RfV11jxnjMaRTicXamuUV/LiMQ49cGaQzicXSo7p76KY+5JVh+sOYTDWXXxKfVVDB4TGRwTpT5eWwiHs/NHT4vO7Jr03ZnaWnJ1hMNZm9VWfeSE+hZMfmSu6OsYDSEcLpTuPqi+hCEx0RPmZaqP1xDC4cLpPR+KDoXdt/pZvUn2pYwmEA4XrtbUii5fC4mJnrH8KU2stwjhcK1wwxbRdsx4/gfxs9JFUwY+wuFa1eEToquidTrdgk2/El3wckumYf5zXlg2OvXrtxzZTwiHW/tWrRP9T2v0Mz+Wvz4xa0bvl8rHaLg756FlR3amLXnUW3/H7oRAONyqKT175O2/ilba6Gde+Pba+19eYQrwE028xjdoWPpzi35cvGvuS8tFZ7P2hzuWSs+ExY/NrS/2bO6NPnlj275Vr9zk0faveX3stJSwr41Vf0adTpe6+MGJ8zILf7+1eMsua53SSaYGs2/svVMnfW/W+Dn3ck8wbWhvad32+IolB/OkC+YXMnzmz36YufKZysJiS2HJhRNl9ZYvrHWN7S2tOp1ObzKaRwQFfaX7boLhiXHRyYnddxN0/0Mcd4rGmuP2q62o3J6z8tG8dd56H+mze+t9Yqenxk5PlU4cINjnuLXyAx/nL/m56LDY4EA4lJx878COJ1d32NuURg8WhEPVqV0Fm+c9o7iDOTgQDoHqz06uz1hYUVAkmKNlhEOm6VJd3sPP71z6S2vdjfetHmwIhydKtu5el5z94Usb7c02T+arsRQd3bZ4RdXh42rD+x7/ynqozWo7uHZj4YYtSQu+k/rYAx7cIt0dW/2V0t0HD21+V3Q2a38gHL1ib7Yd3px/eHN+eEJs/Mz0+FndvyvrwRERh8NRc+psRUHh2YKiL0pKB8i/zbpVwVN6tXnQk95kjEiMi0wa//9fpA7v/kXq0BCD2ddgNulNxg57m73ZZm9qbm2y2uqvXD5ruVReWVteean83AD8RWrCAbfYIQXhgBzNAZoDcjQHaA7I0RygOSBHc4DmgBzNAZoDcjQHaA7I0RygOSBHc4DmgBzNAZoDcjQHaA7I0RygOSBHc8CtfrxWNndvP16BjuutzvLwzpY3R3OAfQ7I0RygOSBHc4DmgBzNAZoDcjQHaA7IccM40ByQY58DNAfkaA7QHJCjOUBzQI7mAM0BOZoDNAfkaA7QHJCjOUBzQI7mAM0BOZoDNAfkaA7QHJCjOUBzQI7mAM0BOZoDNAfkaA7QHJCjOUBzQI7mgFv/A1NHK93jCiiZAAAAAElFTkSuQmCC">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600;700&family=Saira+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#171214);--ink:light-dark(#21161a,#f6eff1);--mut:light-dark(#6b5a60,#b9a8ae);--line:light-dark(#e6dcdf,#3a2e32);--field:light-dark(#f7f2f3,#231b1e);--mar:light-dark(#7a1233,#5c0d26);--bar:light-dark(#8f1a40,#d8577f);--yel:#ffc629;--red:light-dark(#b3141f,#ff8a8a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Saira,"Segoe UI",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3,p{margin:0}h2{font:700 25px/1.1 "Saira Semi Condensed",Saira,sans-serif}h3{font-size:17px;line-height:1.3;font-weight:600}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.pri{background:var(--yel);border-color:var(--yel);color:#21161a}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.w{max-width:1080px;margin:0 auto;padding-inline:16px}
+.mut{color:var(--mut)}.sm{font-size:14px}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--mar);color:#fff;padding-top:calc(18px + env(safe-area-inset-top,0px))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font:600 20px/1.1 Saira,sans-serif}
+nav{display:flex;gap:4px}nav a{color:#fff;text-decoration:none;padding:9px 10px;min-height:44px;border-radius:8px;font-weight:600}nav a[aria-current]{background:#fff;color:#7a1233}
+#odo{all:unset;cursor:pointer;display:block;margin-top:18px}#odo:focus-visible{outline:3px solid var(--yel);outline-offset:6px}
+.drum{display:flex;gap:4px;align-items:flex-end;font:700 clamp(40px,12vw,68px)/1 "Saira Semi Condensed",Saira,sans-serif}
+.drum i{font-style:normal;width:1.02em;text-align:center;padding:.14em 0;border-radius:6px;background:linear-gradient(#0d0709,#3a2b30 48%,#0d0709 52%,#251a1e)}
+.drum b{font-size:20px;padding:0 0 8px 6px}
+#onote{margin:10px 0 0;color:#ffe3ea}
+.road{overflow-x:auto;margin-top:14px}.lane{display:flex;align-items:flex-end;min-width:max-content;padding:0 16px;max-width:none;position:relative}
+.lane::after{content:"";position:absolute;left:0;right:0;bottom:0;height:26px;background:repeating-linear-gradient(90deg,#ffffffd0 0 26px,transparent 26px 52px) 0 12px/100% 3px no-repeat,#2a1f23}
+.lane svg{width:128px;flex:none;position:relative;z-index:1;margin-bottom:9px}
+.sign{width:132px;margin-left:16px;padding-bottom:26px;display:flex;flex-direction:column;align-items:center}
+.sign span{background:#fff;color:#21161a;border-radius:8px;padding:7px 8px;text-align:center;width:100%;font-size:14px;line-height:1.25;font-weight:600}
+.sign span b{display:block;font-size:17px}.sign.over span,.sign.soon span{background:var(--yel)}
+.sign::after{content:"";width:5px;min-height:20px;flex:1;background:#d9c9ce}
+@media(max-width:560px){nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--mar);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px));justify-content:space-around}nav a{flex:1;text-align:center}body{padding-bottom:150px}}
+#add{position:fixed;z-index:6;right:16px;bottom:20px;min-height:54px;padding-inline:22px;border-radius:27px;box-shadow:0 3px 12px #0005}
+@media(max-width:560px){#add{bottom:74px}}
+</style>
+<header>
+ <div class="w top"><div><h1>LC 2010 service log</h1><p style="font-size:14px;color:#ffe3ea;margin-top:2px">Land Cruiser GX · 4.0 V6 · Pearl white</p></div><nav aria-label="Views"><a href="#due">Due</a><a href="#fuel">Fuel</a><a href="#history">History</a><a href="#costs">Costs</a></nav></div>
+ <div class="w"><button id="odo" aria-label="Update odometer"><span class="drum" id="drum"><i>–</i><i>–</i><i>–</i><i>–</i><i>–</i><i>–</i><b>km</b></span></button><p id="onote">Loading your log…</p></div>
+ <div class="road" id="road" tabindex="0" aria-label="Next services by distance"><div class="lane"><svg viewBox="0 0 128 62" aria-hidden="true"><path d="M6 46V27l5-3 9-17q1-3 5-3h50q4 0 7 3l15 17 22 4q5 1 5 6v12z" fill="#f4f1ee"/><path d="M6 36h118v10H6z" fill="#cbbfc2"/><path d="M23 9h22v15H16zM49 9h24l13 15H49z" fill="#33262b"/><path d="M23 9h22l-9 15H16z" fill="#54434a"/><path d="M22 2h52v2H22z" fill="#21161a"/><path d="M117 30h7v5h-7z" fill="#ffc629"/><path d="M4 27h3v8H4z" fill="#e2414d"/><g><circle cx="30" cy="47" r="13" fill="#150d10"/><circle cx="30" cy="47" r="6.5" fill="#b9adb1"/><circle cx="99" cy="47" r="13" fill="#150d10"/><circle cx="99" cy="47" r="6.5" fill="#b9adb1"/></g></svg><div id="signs" style="display:flex;align-items:stretch"></div></div></div>
+</header>
+
+<style>
+main{padding-top:24px}section>h2{margin-bottom:4px}
+.grp{margin-top:24px}.grp>h3{display:flex;gap:8px;align-items:baseline;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.pl{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center}
+.pl .act{display:flex;flex-wrap:wrap;gap:8px;grid-column:1/-1;margin-top:6px}.pl .act>*{font-size:14px;padding-inline:13px}
+.pl .when{font-weight:700;text-align:right;font-size:17px}.over .when{color:var(--red)}
+.trk{grid-column:1/-1;height:8px;border-radius:4px;background:var(--field);overflow:hidden}.trk i{display:block;height:100%;background:var(--bar);border-radius:4px}
+@media(min-width:800px){.pl{grid-template-columns:minmax(0,1fr) 220px auto}.pl .act{grid-column:3;grid-row:1/3;margin:0}.pl .trk{grid-column:1/3}.pl .act a{display:none}.pl .act{flex-wrap:nowrap}}
+.two{display:grid;gap:24px;margin-top:32px}@media(min-width:720px){.two{grid-template-columns:1fr 1fr}}
+.box{background:var(--field);border-radius:12px;padding:18px}
+.oil{display:flex;align-items:center;gap:14px;margin-top:10px}.oil b{font:700 40px/1 "Saira Semi Condensed",sans-serif}
+.rowb{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#fix button{display:block;width:100%;text-align:left;margin-top:8px;font-weight:500;padding:10px 12px}
+</style>
+<main class="w">
+<section id="v-due">
+ <h2 id="dueT">What needs doing</h2><p class="mut" id="dueS"></p>
+ <div id="plans"></div>
+ <div class="rowb"><button id="newplan">Add a reminder</button><button id="ics" hidden>Export due dates to calendar</button></div>
+ <div class="two">
+  <div class="box"><h3>Oil on the shelf</h3><div class="oil"><button id="om" aria-label="Half a litre less">−</button><b id="ol">–</b><button id="op" aria-label="Half a litre more">+</button></div><p class="sm mut" style="margin-top:10px">Litres left over. Adjust it after each oil change.</p></div>
+  <div class="box"><h3>Entries to confirm</h3><p class="sm mut">Notes that could be read two ways. Tap one to correct it.</p><div id="fix"></div></div>
+ </div>
+</section>
+
+<style>
+.flt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin:14px 0}.flt input,.flt select,form input,form select,form textarea{width:100%;min-height:46px;font-size:16px;padding:9px 12px;border-radius:8px;border:1px solid light-dark(#a8979d,#6d5a60);background:var(--bg)}
+.yr{display:flex;justify-content:space-between;border-bottom:2px solid var(--ink);padding:22px 0 6px;font-weight:700;font-size:19px}
+.en{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;width:100%;padding:12px 0;border-bottom:1px solid var(--line)}
+.en:hover{background:var(--field)}.en:focus-visible{outline:3px solid var(--yel)}.en b{font-weight:600}.en .c{font-weight:700;text-align:right}.en .d{grid-column:1/-1}
+</style>
+<section id="v-history" hidden>
+ <h2>Service history</h2><p class="mut" id="hS"></p>
+ <div class="flt"><input id="q" type="search" placeholder="Search" aria-label="Search history"><select id="fc" aria-label="Type of work"></select></div>
+ <div id="list"></div>
+ <div class="rowb"><button id="csv" hidden>Download as CSV</button><button id="bk">Back up data</button><label class="btn" for="rs">Restore backup</label><input id="rs" type="file" accept=".json,application/json" hidden></div><p class="sm mut" style="margin-top:10px">Your log is saved on this phone, in this browser. Back it up now and then, and keep the file in iCloud or email it to yourself.</p>
+</section>
+
+<style>
+.big{font:700 clamp(46px,13vw,80px)/1 "Saira Semi Condensed",sans-serif;margin:6px 0}
+.br{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:118px minmax(0,1fr) 78px;gap:10px;align-items:center;width:100%;min-height:44px;font-size:15px}.br:focus-visible{outline:3px solid var(--yel)}
+.br i{display:block;height:20px;border-radius:0 4px 4px 0;background:var(--bar)}.br:hover i{opacity:.8}.br b{text-align:right}
+.ch{margin-top:30px}.ch h3{margin-bottom:8px;font-size:19px}
+</style>
+<section id="v-costs" hidden>
+ <h2>Spent since February 2024</h2><p class="big" id="tot"></p><p class="mut" id="cS"></p>
+ <div class="two" style="margin-top:0"><div class="ch"><h3>By year</h3><div id="by"></div><p class="sm mut" id="byn"></p></div><div class="ch"><h3>By type of work</h3><div id="bc"></div></div></div>
+ <div class="ch"><h3>Five biggest jobs</h3><div id="topj"></div></div>
+</section>
+<style>
+.kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:18px}@media(min-width:720px){.kp{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kp div{background:var(--field);border-radius:12px;padding:14px}.kp b{display:block;font:700 clamp(24px,6vw,34px)/1.1 "Saira Semi Condensed",sans-serif;margin-top:4px}
+.mr{display:grid;grid-template-columns:76px minmax(0,1fr) 54px 96px;gap:10px;align-items:center;min-height:40px;font-size:15px}.mr i{display:block;height:18px;border-radius:0 4px 4px 0;background:var(--bar)}.mr b{text-align:right}
+.tag{font-size:14px;font-weight:700;padding:3px 8px;border-radius:6px;text-align:center;background:var(--field)}
+.good{color:light-dark(#0b6b3a,#7ee0a8)}.ok{color:var(--ink)}.warn{color:light-dark(#9a5a00,#ffc629)}.bad{color:var(--red)}
+.pr{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.chk{display:flex;gap:10px;align-items:center;min-height:44px;font-size:16px}.chk input{width:22px;height:22px;min-height:0}
+#fT.good,#fT.warn,#fT.bad{color:inherit}
+</style>
+<section id="v-fuel" hidden>
+ <h2 id="fT">Fuel</h2><p class="mut" id="fS"></p>
+ <div class="kp" id="kp"></div>
+ <div class="ch"><h3>Each month</h3><p class="sm mut" style="margin-bottom:8px">What you spent, and litres per 100 km for tanks filled to full.</p><div id="fm"></div></div>
+ <div class="two" style="margin-top:0">
+  <div class="ch"><h3>Fill-ups</h3><div id="fl"></div></div>
+  <div class="ch"><h3>Super 95 price</h3><div id="pl"></div><button id="setp" style="margin-top:12px">Change a month's price</button>
+   <div class="box" style="margin-top:20px"><h3>How the rating works</h3><p class="sm" style="margin-top:6px">For a 4.0 V6 Land Cruiser 200 in Qatar heat with A/C: 13.5 L/100 km or less is very good, up to 18 is normal, 18 to 20 is a bit high and above 20 is high. Toyota gave no official figure for this exact model, so these are estimates from the 4.0 V6 Prado (12.4 mixed, 16.7 in town) and the heavier 4.7 V8 200 (14.4 mixed, 19 in town). After three full tanks, each one is also compared with your own average.</p></div></div>
+ </div>
+</section>
+</main>
+<button id="add" class="pri" type="button">Log a service</button>
+
+<style>
+dialog{border:0;border-radius:14px;padding:20px;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 32px);overflow:auto;background:var(--bg);color:var(--ink)}dialog::backdrop{background:#1a0b10b0}
+form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}form label{font-size:14px;font-weight:600}form label.f,form .f{grid-column:1/-1}form textarea{min-height:76px}
+.end{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}.end .del{margin-right:auto;color:var(--red)}
+#toast{position:fixed;z-index:20;left:16px;right:16px;bottom:140px;margin:auto;max-width:440px;background:#21161a;color:#fff;border-radius:10px;padding:8px 8px 8px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px}#toast button{background:none;color:var(--yel);border:0}
+</style>
+<dialog id="dE" aria-labelledby="dEt"><h2 id="dEt">Log a service</h2><p id="eflag" class="sm mut"></p><form id="fE">
+ <label class="f">What was done<input id="e-title" required maxlength="200"></label>
+ <label>Type of work<select id="e-cat"></select></label><label>Cost (QAR)<input id="e-cost" type="number" inputmode="decimal" min="0" step="any"></label>
+ <label>Date<input id="e-date" type="date"></label><label>Odometer (km)<input id="e-km" type="number" inputmode="numeric" min="0" step="1"></label>
+ <label class="f" id="e-planw">Resets this reminder<select id="e-plan"></select></label>
+ <label class="f">Notes<textarea id="e-note" maxlength="1000"></textarea></label>
+ <div class="f end"><button type="button" class="del" id="e-del">Delete</button><button type="button" data-x>Cancel</button><button class="pri">Save</button></div></form></dialog>
+<dialog id="dP" aria-labelledby="dPt"><h2 id="dPt">Reminder</h2><p id="p-src" class="sm mut"></p><form id="fP">
+ <label class="f">Name<input id="p-name" required maxlength="100"></label>
+ <label>Every (km)<input id="p-ekm" type="number" inputmode="numeric" min="1"></label><label>Or every (months)<input id="p-emo" type="number" inputmode="numeric" min="1" max="600"></label>
+ <label>Last done at (km)<input id="p-lkm" type="number" inputmode="numeric" min="0"></label><label>Last done on<input id="p-ldt" type="date"></label>
+ <p class="f sm mut">Whichever comes first triggers the reminder.</p>
+ <div class="f end"><button type="button" class="del" id="p-del">Delete</button><button type="button" data-x>Cancel</button><button class="pri">Save</button></div></form></dialog>
+<dialog id="dO" aria-labelledby="dOt"><h2 id="dOt">Update odometer</h2><form id="fO">
+ <label class="f">Reading today (km)<input id="o-km" type="number" inputmode="numeric" min="1" max="2000000" required></label>
+ <label class="f">Usual driving (km a month)<input id="o-rate" type="number" inputmode="numeric" min="0" max="50000" required></label>
+ <p class="f sm mut" id="o-n"></p>
+ <div class="f end"><button type="button" data-x>Cancel</button><button class="pri">Save</button></div></form></dialog>
+<dialog id="dF" aria-labelledby="dFt"><h2 id="dFt">Add fill-up</h2><form id="fF">
+ <label class="f">Odometer (km)<input id="f-km" type="number" inputmode="numeric" min="1" max="2000000" required></label>
+ <label>Paid (QAR)<input id="f-cost" type="number" inputmode="decimal" min="0" step="any"></label><label>or litres<input id="f-l" type="number" inputmode="decimal" min="0" step="any"></label>
+ <label>Price per litre<input id="f-p" type="number" inputmode="decimal" min="0.1" max="20" step="0.01" required></label><label>Date<input id="f-date" type="date" required></label>
+ <label class="f chk"><input id="f-full" type="checkbox" checked> Filled to full</label>
+ <p class="f sm mut" id="f-calc"></p>
+ <div class="f end"><button type="button" class="del" id="f-del">Delete</button><button type="button" data-x>Cancel</button><button class="pri">Save</button></div></form></dialog>
+<dialog id="dR" aria-labelledby="dRt"><h2 id="dRt">Super 95 price</h2><form id="fR">
+ <label>Month<input id="r-m" type="month" required></label><label>QAR a litre<input id="r-p" type="number" inputmode="decimal" min="0.1" max="20" step="0.01" required></label>
+ <div class="f end"><button type="button" data-x>Cancel</button><button class="pri">Save</button></div></form></dialog>
+<div id="toast" role="status" hidden><span id="tt"></span><button id="tu">Undo</button></div>
+
+<script id="seed" type="application/json">{"entries/s01": {"seq": 1, "title": "Engine oil change, Lexus 6.5 L", "cat": "Engine oil", "cost": 145, "date": "2024-02-01", "period": "2024", "km": null, "note": "For 10,000 km. Half a bottle left.", "flag": ""}, "entries/s02": {"seq": 2, "title": "Light set: fog, parking, interior and number plate", "cat": "Electrical", "cost": 400, "date": "2024-02-01", "period": "2024", "km": null, "note": "", "flag": ""}, "entries/s03": {"seq": 3, "title": "New front wipers", "cat": "Body & interior", "cost": 50, "date": null, "period": "2024", "km": null, "note": "", "flag": ""}, "entries/s04": {"seq": 4, "title": "Remote key battery (Panasonic)", "cat": "Electrical", "cost": 20, "date": "2024-02-21", "period": "2024", "km": null, "note": "", "flag": ""}, "entries/s05": {"seq": 5, "title": "Limited sticker and tyre replacement, front and back", "cat": "Body & interior", "cost": 55, "date": null, "period": "2024", "km": null, "note": "", "flag": ""}, "entries/s06": {"seq": 6, "title": "Seat covers", "cat": "Body & interior", "cost": 900, "date": null, "period": "2024", "km": null, "note": "", "flag": ""}, "entries/s07": {"seq": 7, "title": "Limited stickers and logo", "cat": "Body & interior", "cost": 120, "date": null, "period": "2024", "km": null, "note": "", "flag": ""}, "entries/s08": {"seq": 8, "title": "A/C right side, original part", "cat": "Cooling & A/C", "cost": 100, "date": null, "period": "2024", "km": null, "note": "", "flag": ""}, "entries/s09": {"seq": 9, "title": "4 Michelin tyres and alignment", "cat": "Tyres & suspension", "cost": 1380, "date": null, "period": "2024", "km": null, "note": "Noted as 2380-1000.", "flag": "Noted as 2380-1000. Counted as 1,380 (2,380 less 1,000)."}, "entries/s10": {"seq": 10, "title": "Engine oil change, Lexus 10k", "cat": "Engine oil", "cost": 180, "date": null, "period": "2024", "km": 314781, "note": "", "flag": ""}, "entries/s11": {"seq": 11, "title": "Accident repair: bumper, wiper filter, parking light, new wipers", "cat": "Accident", "cost": 2180, "date": null, "period": "2024", "km": null, "note": "", "flag": ""}, "entries/s12": {"seq": 12, "title": "Battery replacement", "cat": "Electrical", "cost": 450, "date": null, "period": "2024", "km": null, "note": "18 months warranty.", "flag": ""}, "entries/s13": {"seq": 13, "title": "Engine oil change 10k, KSA drive", "cat": "Engine oil", "cost": 190, "date": null, "period": "2024", "km": null, "note": "", "flag": ""}, "entries/s14": {"seq": 14, "title": "Left shock mount", "cat": "Tyres & suspension", "cost": 345, "date": null, "period": "2024", "km": null, "note": "195 part + 150 labour.", "flag": ""}, "entries/s15": {"seq": 15, "title": "Sunroof", "cat": "Body & interior", "cost": 1025, "date": "2024-10-20", "period": "2024", "km": null, "note": "", "flag": ""}, "entries/s16": {"seq": 16, "title": "Mount height plastics, 4 sides", "cat": "Tyres & suspension", "cost": 350, "date": "2024-12-13", "period": "2024", "km": null, "note": "", "flag": ""}, "entries/s17": {"seq": 17, "title": "Engine oil change, Lexus 10k", "cat": "Engine oil", "cost": 185, "date": "2025-01-01", "period": "2025", "km": null, "note": "", "flag": ""}, "entries/s18": {"seq": 18, "title": "Radiator cover with original coolant", "cat": "Cooling & A/C", "cost": 430, "date": "2025-01-13", "period": "2025", "km": null, "note": "", "flag": ""}, "entries/s19": {"seq": 19, "title": "Rear brake pads with labour", "cat": "Brakes", "cost": 250, "date": "2025-02-21", "period": "2025", "km": null, "note": "", "flag": ""}, "entries/s20": {"seq": 20, "title": "Front and rear bush set, left boot, left body bush, wheel alignment", "cat": "Tyres & suspension", "cost": 2550, "date": "2025-09-25", "period": "2025", "km": null, "note": "", "flag": "Dated 25-09-25 but listed before July 2025 work. Check the month."}, "entries/s21": {"seq": 21, "title": "A/C compressor coil repair with labour", "cat": "Cooling & A/C", "cost": 600, "date": null, "period": "2025", "km": null, "note": "", "flag": ""}, "entries/s22": {"seq": 22, "title": "Engine oil change, Lexus 10k, with labour", "cat": "Engine oil", "cost": 315, "date": null, "period": "2025", "km": 338679, "note": "", "flag": ""}, "entries/s23": {"seq": 23, "title": "Rear diff oil change", "cat": "Gearbox & diff", "cost": null, "date": null, "period": "2025", "km": 338679, "note": "Rear only. Done at about the same km as the oil change.", "flag": "No cost noted."}, "entries/s24": {"seq": 24, "title": "Spark plugs", "cat": "Engine", "cost": 350, "date": "2025-07-05", "period": "2025", "km": null, "note": "", "flag": ""}, "entries/s25": {"seq": 25, "title": "Thermostat, original", "cat": "Cooling & A/C", "cost": 120, "date": null, "period": "2025", "km": null, "note": "", "flag": ""}, "entries/s26": {"seq": 26, "title": "Timing belt (likely drive belt), original, with labour", "cat": "Engine", "cost": 300, "date": "2025-08-01", "period": "2025", "km": null, "note": "250 part + 50 labour.", "flag": "Your 4.0 V6 has a timing chain, not a belt. This was most likely the drive (fan) belt. Edit the name if so."}, "entries/s27": {"seq": 27, "title": "Gearbox oil, filter and gaskets", "cat": "Gearbox & diff", "cost": 620, "date": null, "period": "2025–26", "km": 344000, "note": "Next at 390,000 km.", "flag": ""}, "entries/s28": {"seq": 28, "title": "Roof paint and dents (Fahes)", "cat": "Body & interior", "cost": 450, "date": null, "period": "2025–26", "km": null, "note": "", "flag": ""}, "entries/s29": {"seq": 29, "title": "Roof rack and fixing", "cat": "Body & interior", "cost": 300, "date": null, "period": "2025–26", "km": null, "note": "", "flag": ""}, "entries/s30": {"seq": 30, "title": "Rear accident", "cat": "Accident", "cost": null, "date": null, "period": "2025–26", "km": null, "note": "Paid by insurance.", "flag": ""}, "entries/s31": {"seq": 31, "title": "Engine oil (Lexus), oil filter and air filter", "cat": "Engine oil", "cost": 240, "date": null, "period": "2025–26", "km": null, "note": "", "flag": ""}, "entries/s32": {"seq": 32, "title": "Front brake pads, drum polishing, rear handbrake shoes, labour", "cat": "Brakes", "cost": 806, "date": null, "period": "2025–26", "km": null, "note": "309 + 100 + 217 + 180.", "flag": ""}, "entries/s33": {"seq": 33, "title": "Engine oil (Toyota 5k), oil filter, fuel tank filter and battery", "cat": "Engine oil", "cost": 725, "date": "2026-05-03", "period": "2026", "km": null, "note": "325 oil and filters + 400 battery. Battery has 18 months warranty.", "flag": ""}, "entries/s34": {"seq": 34, "title": "A/C cooling fan, secondary (Denso Japan)", "cat": "Cooling & A/C", "cost": 300, "date": null, "period": "2026", "km": null, "note": "Noted as diso Japan.", "flag": ""}, "entries/s35": {"seq": 35, "title": "Engine oil change, Liqui Moly 10W-40 7k", "cat": "Engine oil", "cost": 380, "date": null, "period": "2026", "km": null, "note": "2 bottles, 10 L, 360 + 1 oil filter 20. 4.5 L left.", "flag": "Your note ends at 360 + 20 +. Add the rest if there was more."}, "entries/s36": {"seq": 36, "title": "New exhaust for sound", "cat": "Engine", "cost": 480, "date": null, "period": "2026", "km": null, "note": "", "flag": ""}, "entries/s37": {"seq": 37, "title": "Pedal sensor full kit", "cat": "Engine", "cost": null, "date": null, "period": "2026", "km": null, "note": "Acceleration was slow.", "flag": "No cost noted."}, "entries/s38": {"seq": 38, "title": "Steering pump oil cable and pump oil change", "cat": "Tyres & suspension", "cost": 160, "date": null, "period": "2026", "km": null, "note": "120 + 40.", "flag": ""}, "entries/s39": {"seq": 39, "title": "Engine oil change, Liqui Moly 10W-40 7k", "cat": "Engine oil", "cost": 200, "date": null, "period": "2026", "km": null, "note": "1 bottle 160 + 40. 4 L available from the old stock.", "flag": "Add the date and km, so the next oil change can be worked out."}, "plans/p01": {"order": 1, "name": "Engine oil and filter", "cat": "Engine oil", "everyKm": 7000, "everyMonths": 6, "lastKm": null, "lastDate": null, "note": "7,000 km is from your Liqui Moly note. 6 months is a suggestion. Enter the km of your last change."}, "plans/p02": {"order": 2, "name": "Gearbox oil and filter", "cat": "Gearbox & diff", "everyKm": 46000, "everyMonths": null, "lastKm": 344000, "lastDate": null, "note": "Your own note: done at 344,000, next at 390,000 km."}, "plans/p03": {"order": 3, "name": "Battery (18-month warranty)", "cat": "Electrical", "everyKm": null, "everyMonths": 18, "lastKm": null, "lastDate": "2026-05-03", "note": "Warranty ends 18 months after 3 May 2026. Test it before then."}, "plans/p04": {"order": 4, "name": "Rear diff oil", "cat": "Gearbox & diff", "everyKm": 40000, "everyMonths": null, "lastKm": 338679, "lastDate": null, "note": "Suggested interval. Check it against your manual or garage. "}, "plans/p05": {"order": 5, "name": "Drive belt (fan belt) check", "cat": "Engine", "everyKm": 40000, "everyMonths": null, "lastKm": 338679, "lastDate": null, "note": "Suggested interval. Your 4.0 V6 (1GR-FE) has a timing chain, not a timing belt, so the belt changed on 1 Aug 2025 was most likely this belt. Counts from 338,679 km."}, "plans/p06": {"order": 6, "name": "Spark plugs", "cat": "Engine", "everyKm": 90000, "everyMonths": null, "lastKm": 338679, "lastDate": null, "note": "Toyota schedule for the 1GR-FE 4.0 V6: iridium plugs every 90,000 km. Last km was not noted, so it counts from 338,679, the reading before it."}, "plans/p07": {"order": 7, "name": "Coolant", "cat": "Cooling & A/C", "everyKm": 80000, "everyMonths": 48, "lastKm": null, "lastDate": "2025-01-13", "note": "Suggested interval. Check it against your manual or garage. "}, "plans/p08": {"order": 8, "name": "Air filter", "cat": "Engine", "everyKm": 20000, "everyMonths": null, "lastKm": 344000, "lastDate": null, "note": "Suggested interval. Check it against your manual or garage. Last km was not noted, so it counts from 344,000, the reading before it."}, "plans/p09": {"order": 9, "name": "Fuel filter", "cat": "Engine", "everyKm": 40000, "everyMonths": 24, "lastKm": null, "lastDate": "2026-05-03", "note": "Suggested interval. Check it against your manual or garage. "}, "plans/p10": {"order": 10, "name": "Brake pads check", "cat": "Brakes", "everyKm": 20000, "everyMonths": null, "lastKm": 344000, "lastDate": null, "note": "Suggested interval. Check it against your manual or garage. Counts from 344,000, the reading before the front pads were changed."}, "plans/p11": {"order": 11, "name": "Wheel alignment and tyre rotation", "cat": "Tyres & suspension", "everyKm": 10000, "everyMonths": 12, "lastKm": null, "lastDate": "2025-09-25", "note": "Suggested interval. Check it against your manual or garage. Uses your 25-09-25 date, which may need checking."}, "plans/p12": {"order": 12, "name": "Tyres", "cat": "Tyres & suspension", "everyKm": 50000, "everyMonths": 48, "lastKm": 314781, "lastDate": null, "note": "Suggested interval. Check it against your manual or garage. The Michelins went on before the 314,781 km reading."}, "plans/p13": {"order": 13, "name": "Istimara renewal and Fahes", "cat": "Other", "everyKm": null, "everyMonths": 12, "lastKm": null, "lastDate": null, "note": "Enter the date you last renewed."}, "plans/p14": {"order": 14, "name": "Car insurance", "cat": "Other", "everyKm": null, "everyMonths": 12, "lastKm": null, "lastDate": null, "note": "Enter the date you last renewed."}, "car/main": {"readings": [{"km": 363620, "date": "2026-12-23"}], "kmPerMonth": 2000, "oilL": 4}, "prices/2026-12": {"price": 2.1}}</script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const nf=n=>Math.round(n).toLocaleString('en-US'),num=v=>v===''||v==null||isNaN(v)?null:+v;
+const CATS=['Engine oil','Engine','Gearbox & diff','Brakes','Tyres & suspension','Cooling & A/C','Electrical','Body & interior','Accident','Other'];
+const pd=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())},DAY=864e5;
+const fd=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const addM=(d,m)=>{const x=new Date(d.getFullYear(),d.getMonth()+m,1);x.setDate(Math.min(d.getDate(),new Date(x.getFullYear(),x.getMonth()+1,0).getDate()));return x};
+let db=null,ents=[],plans=[],car=null,got={},editE=null,editP=null,undo=null,tmr,fuel=[],prices={},editF=null;
+
+const reads=()=>car?.readings||[];
+function rate(){const r=reads();if(r.length>1){const a=r[0],b=r[r.length-1],m=(pd(b.date)-pd(a.date))/DAY/30.4;if(m>=.7&&b.km>a.km)return(b.km-a.km)/m}return car?.kmPerMonth??2000}
+const last=()=>reads()[reads().length-1];
+const estOdo=()=>{const l=last();return l?l.km+Math.max(0,(today()-pd(l.date))/DAY/30.4)*rate():null};
+function stat(p){
+ const o=estOdo(),r={p,g:'info',when:'Add last service',sub:'',pc:null,date:null,dk:null};let left=[];
+ if(p.everyKm&&p.lastKm!=null){r.dk=p.lastKm+p.everyKm;if(o!=null){const k=r.dk-o;r.k=k;left.push({days:rate()>0?k/rate()*30.4:(k<=0?-1:9e4),pc:1-k/p.everyKm,txt:k<0?nf(-k)+' km over':'in '+nf(k)+' km',near:k<=1000,neg:k<0})}else r.wait=1}
+ if(p.everyMonths&&p.lastDate){const d=addM(pd(p.lastDate),p.everyMonths),n=Math.round((d-today())/DAY);r.dd=d;left.push({days:n,pc:1-n/(p.everyMonths*30.4),txt:n<0?nf(-n)+' days over':n==0?'today':n<60?'in '+n+' days':'in '+Math.round(n/30.4)+' months',near:n<=30,neg:n<0})}
+ r.sub=[p.everyKm?'every '+nf(p.everyKm)+' km':'',p.everyMonths?'every '+p.everyMonths+' months':''].filter(Boolean).join(' or ');
+ r.at=[r.dk!=null?'Due at '+nf(r.dk)+' km':'',r.dd?(r.dk!=null?'or ':'Due ')+fd(r.dd):''].filter(Boolean).join(' ');
+ if(left.length){left.sort((a,b)=>a.days-b.days);const l=left[0];r.when=l.txt;r.pc=Math.max(0,Math.min(1,l.pc));r.days=l.days;r.date=new Date(today().getTime()+l.days*DAY);r.g=left.some(x=>x.neg)?'over':(l.near||l.days<=30)?'soon':r.wait?'wait':'ok'}
+ else if(r.wait){r.g='wait';r.when='at '+nf(r.dk)+' km'}
+ return r}
+
+function gcal(r){if(!r.date||r.g=='info')return'';const d=r.date<today()?today():r.date,f=x=>iso(x).replace(/-/g,''),e=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);return'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('LC: '+r.p.name)+'&dates='+f(d)+'/'+f(e)+'&details='+encodeURIComponent(r.at)}
+function drawDue(){
+ const o=estOdo(),l=last(),S=plans.map(stat);
+ $('drum').innerHTML=(l?String(Math.round(l.km)).padStart(6,'0'):'––––––').split('').map(c=>'<i>'+c+'</i>').join('')+'<b>km</b>';
+ if(l){const n=Math.round((today()-pd(l.date))/DAY);$('onote').textContent=(n>0?'Read '+fd(pd(l.date))+'. About '+nf(o)+' km by now at '+nf(rate())+' km a month. ':'Read today. ')+(n>30?'Tap to update it.':'Tap to change.')}
+ else $('onote').textContent='Tap to enter your current odometer. The km reminders start from there.';
+ const sg=S.filter(r=>r.dk!=null).sort((a,b)=>a.dk-b.dk).slice(0,8);
+ $('signs').innerHTML=sg.map(r=>'<div class="sign '+(r.k!=null&&r.k<0?'over':r.k<=1000?'soon':'')+'"><span>'+esc(r.p.name)+'<b>'+(r.k==null?nf(r.dk):r.k<0?nf(-r.k)+' km over':'in '+nf(r.k)+' km')+'</b></span></div>').join('');
+ const G=[['over','Overdue'],['soon','Due soon'],['info','Needs last service details'],['wait','Waiting for your odometer'],['ok','On track']],c=g=>S.filter(r=>r.g==g).length;
+ $('dueT').textContent=c('over')?c('over')+(c('over')>1?' services overdue':' service overdue'):c('soon')?c('soon')+' due soon':'What needs doing';
+ $('dueS').textContent=c('info')?c('info')+' of '+S.length+' reminders still need a last service km or date.':S.length?S.length+' reminders running.':'';
+ $('plans').innerHTML=G.map(([g,t])=>{const R=S.filter(r=>r.g==g).sort((a,b)=>g=='wait'?(a.dk??9e9)-(b.dk??9e9):(a.days??0)-(b.days??0)||a.p.order-b.p.order);return R.length?'<div class="grp '+g+'"><h3>'+t+' <span class="mut">'+R.length+'</span></h3>'+R.map(r=>{const u=gcal(r);return'<div class="pl"><div><h3>'+esc(r.p.name)+'</h3><p class="sm mut">'+esc([r.at,r.sub].filter(Boolean).join(', '))+'</p></div><div class="when">'+esc(r.when)+'</div>'+(r.pc!=null?'<div class="trk"><i style="width:'+Math.round(r.pc*100)+'%"></i></div>':'')+'<div class="act">'+(g=='info'?'<button class="pri" data-p="'+esc(r.p.id)+'">Add details</button>':'<button data-done="'+esc(r.p.id)+'">Mark done</button><button data-p="'+esc(r.p.id)+'">Edit</button>')+(u?'<a class="btn" target="_blank" rel="noopener" href="'+esc(u)+'">Google Calendar</a>':'')+'</div></div>'}).join('')+'</div>':''}).join('')||(got.plans?'<p class="mut" style="margin-top:20px">No reminders yet. Add one to start.</p>':'');
+ $('ol').textContent=car?.oilL!=null?car.oilL+' L':'–';
+ const F=ents.filter(e=>e.flag);$('fix').innerHTML=F.map(e=>'<button data-e="'+esc(e.id)+'"><b>'+esc(e.title)+'</b><br><span class="sm mut">'+esc(e.flag)+'</span></button>').join('')||'<p style="margin-top:10px">Everything is confirmed.</p>';
+}
+const per=e=>e.date?e.date.slice(0,4):e.period||'No date',money=e=>e.cost==null?'No cost':nf(e.cost)+' QAR';
+const srt=()=>[...ents].sort((a,b)=>b.seq-a.seq);
+const sub=e=>[e.date?fd(pd(e.date)):per(e)+', date not noted',e.km!=null?nf(e.km)+' km':'',e.cat].filter(Boolean).join(' · ');
+const row=e=>'<button class="en" data-e="'+esc(e.id)+'"><b>'+esc(e.title)+'</b><span class="c">'+esc(money(e))+'</span><span class="d sm mut">'+esc(sub(e))+'</span>'+(e.note?'<span class="d sm">'+esc(e.note)+'</span>':'')+'</button>';
+const sum=a=>a.reduce((t,e)=>t+(+e.cost||0),0);
+function drawHist(){
+ const q=$('q').value.trim().toLowerCase(),c=$('fc').value;
+ const A=srt().filter(e=>(!c||(c[0]=='#'?per(e)==c.slice(1):e.cat==c))&&(!q||[e.title,e.note,e.cat,e.date,e.km].join(' ').toLowerCase().includes(q)));
+ $('hS').textContent=A.length+(A.length==1?' entry, ':' entries, ')+nf(sum(A))+' QAR';
+ const g=new Map();A.forEach(e=>{const k=per(e);g.has(k)||g.set(k,[]);g.get(k).push(e)});
+ $('list').innerHTML=[...g].map(([k,a])=>'<div class="yr"><span>'+esc(k)+'</span><span>'+nf(sum(a))+' QAR</span></div>'+a.map(row).join('')).join('')||'<p class="mut">Nothing matches. Clear the search or pick another type.</p>'}
+function opts(){const s=$('fc'),v=s.value,Y=[...new Set(srt().map(per))];s.innerHTML='<option value="">All work</option>'+CATS.map(c=>'<option>'+esc(c)+'</option>').join('')+Y.map(y=>'<option value="#'+esc(y)+'">'+esc(y)+'</option>').join('');s.value=v;if(s.selectedIndex<0)s.value=''}
+function bars(id,A,pre){const m=Math.max(1,...A.map(a=>a[1]));$(id).innerHTML=A.map(([k,v,n])=>'<button class="br" data-f="'+esc(pre+k)+'" title="'+esc(k+': '+nf(v)+' QAR, '+n+' entries')+'"><span>'+esc(k)+'</span><span><i style="width:'+v/m*100+'%"></i></span><b>'+nf(v)+'</b></button>').join('')}
+function drawCost(){
+ const T=sum(ents),grp=f=>{const m={};ents.forEach(e=>{const k=f(e);(m[k]??=[]).push(e)});return Object.entries(m).map(([k,a])=>[k,sum(a),a.length])};
+ $('tot').textContent=nf(T)+' QAR';const C=grp(e=>e.cat).sort((a,b)=>b[1]-a[1]),nc=ents.filter(e=>e.cost==null).length;
+ $('cS').textContent=ents.length?ents.length+' entries. '+C[0][0]+' took the most, '+Math.round(C[0][1]/(T||1)*100)+'%.'+(nc?' '+nc+' entries have no cost noted.':''):'';
+ bars('by',grp(per).sort((a,b)=>a[0]<b[0]?-1:1),'#');bars('bc',C.filter(c=>c[1]),'');
+ $('byn').textContent=ents.some(e=>!e.date&&/–/.test(e.period||''))?'2025–26 holds entries with no date, logged between August 2025 and May 2026.':'';
+ $('topj').innerHTML=[...ents].sort((a,b)=>(b.cost||0)-(a.cost||0)).slice(0,5).map(row).join('')}
+const ym=d=>d.slice(0,7),mname=k=>{const[y,m]=k.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('en-GB',{month:'short',year:'numeric'})};
+const pk=()=>Object.keys(prices).sort(),priceFor=k=>{const a=pk().filter(x=>x<=k);return a.length?prices[a[a.length-1]]:pk().length?prices[pk()[0]]:2.1};
+function segs(){const F=fuel.filter(f=>f.km!=null&&f.litres>0).sort((a,b)=>a.km-b.km||(a.date<b.date?-1:1)),S=[];let j=-1;
+ F.forEach((f,i)=>{if(!f.full)return;if(j>=0){const km=f.km-F[j].km,l=F.slice(j+1,i+1).reduce((t,x)=>t+(+x.litres),0);if(km>20)S.push({f,km,l,r:l/km*100})}j=i});return S}
+function rateL(x,prev){const P=prev.slice(-5),own=P.length>=3?P.reduce((t,s)=>t+s.r,0)/P.length:null;
+ const t=x<=13.5?['good','Very good for this model']:x<=18?['ok','Normal for this model']:x<=20?['warn','A bit high for this model']:['bad','High for this model'];
+ return{c:t[0],t:t[1],o:own?(x>own*1.12?'Using more than your usual '+own.toFixed(1)+' L/100 km':x<own*.92?'Better than your usual '+own.toFixed(1)+' L/100 km':'In line with your usual '+own.toFixed(1)+' L/100 km'):''}}
+function drawFuel(){
+ const S=segs(),now=ym(iso(today())),M={},mk=k=>M[k]??={c:0,l:0,km:0,sl:0};
+ fuel.forEach(f=>{if(!f.date)return;const m=mk(ym(f.date));m.c+=+f.cost||0;m.l+=+f.litres||0});
+ S.forEach(s=>{const m=mk(ym(s.f.date));m.km+=s.km;m.sl+=s.l});
+ const L=S[S.length-1],tm=M[now],aK=S.reduce((t,s)=>t+s.km,0),aL=S.reduce((t,s)=>t+s.l,0),avg=aK?aL/aK*100:null,p=priceFor(now);
+ if(L){const r=rateL(L.r,S.slice(0,-1));$('fT').textContent='Last tank: '+L.r.toFixed(1)+' L/100 km. '+r.t+'.';$('fS').textContent=[r.o,(100/L.r).toFixed(1)+' km a litre over '+nf(L.km)+' km.'].filter(Boolean).join('. ')}
+ else{$('fT').textContent=fuel.length?'Fill to full once more to see consumption':'Log your first fill-up';$('fS').textContent='Consumption is worked out between two fill-ups to full, so fill to full each time if you can.'}
+ $('kp').innerHTML=[['Spent in '+mname(now),nf(tm?.c||0)+' QAR'],['Litres in '+mname(now),(tm?.l||0).toFixed(1)],['Your average',avg?avg.toFixed(1)+' L/100 km':'–'],['Fuel per km driven',avg?(avg*p/100).toFixed(2)+' QAR':'–']].map(([a,b])=>'<div><span class="sm mut">'+esc(a)+'</span><b>'+esc(b)+'</b></div>').join('');
+ const K=Object.keys(M).sort().reverse().slice(0,12),mx=Math.max(1,...K.map(k=>M[k].c));
+ $('fm').innerHTML=K.map(k=>{const m=M[k],r=m.km?m.sl/m.km*100:null,q=r?rateL(r,[]):null;return'<div class="mr" title="'+esc(mname(k)+': '+nf(m.c)+' QAR, '+m.l.toFixed(1)+' L')+'"><span>'+esc(mname(k))+'</span><span><i style="width:'+m.c/mx*100+'%"></i></span><b>'+nf(m.c)+'</b><span class="tag '+(q?q.c:'')+'">'+(r?r.toFixed(1)+' L/100':'–')+'</span></div>'}).join('')||'<p class="mut">Monthly totals show here after your first fill-up.</p>';
+ const sm=new Map(S.map(s=>[s.f.id,s]));
+ $('fl').innerHTML=[...fuel].sort((a,b)=>b.km-a.km).map(f=>{const s=sm.get(f.id),q=s?rateL(s.r,S.filter(x=>x.f.km<f.km)):null;return'<button class="en" data-fu="'+esc(f.id)+'"><b>'+esc(fd(pd(f.date)))+'</b><span class="c">'+esc(nf(f.cost))+' QAR</span><span class="d sm mut">'+esc(nf(f.km)+' km · '+(+f.litres).toFixed(1)+' L at '+(+f.price).toFixed(2)+(f.full?'':' · not full'))+'</span>'+(s?'<span class="d sm '+q.c+'">'+esc(s.r.toFixed(1)+' L/100 km · '+q.t)+'</span>':'')+'</button>'}).join('')||'<p class="mut" style="margin-top:8px">No fill-ups yet. Tap Add fill-up after you fill the tank.</p>';
+ const P=pk().reverse().slice(0,12);$('pl').innerHTML=P.map((k,i)=>{const n=P[i+1],d=n?prices[k]-prices[n]:0;return'<div class="pr"><span>'+esc(mname(k))+'</span><b>'+prices[k].toFixed(2)+' QAR'+(d>.001?' <span class="bad">▲'+d.toFixed(2)+'</span>':d<-.001?' <span class="good">▼'+(-d).toFixed(2)+'</span>':'')+'</b></div>'}).join('')}
+function draw(){opts();drawDue();drawHist();drawCost();drawFuel()}
+
+const VIEWS=['due','fuel','history','costs'];
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'due';VIEWS.forEach(x=>$('v-'+x).hidden=x!=v);document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));$('add').textContent=v=='fuel'?'Add fill-up':'Log a service'}
+addEventListener('hashchange',()=>{route();scrollTo(0,0)});
+
+function toast(t,u){clearTimeout(tmr);undo=u||null;$('tt').textContent=t;$('tu').hidden=!u;$('toast').hidden=false;tmr=setTimeout(()=>$('toast').hidden=true,u?9000:4000)}
+$('tu').onclick=async()=>{const u=undo;undo=null;$('toast').hidden=true;if(u)await safe(u)};
+async function safe(f){if(!db){toast('Nothing was saved.');return false}try{await f();return true}catch(x){console.error(x);toast('That did not save. Check your connection and try again.');return false}}
+const nid=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6),strip=({id,...r})=>r;
+const setV=o=>{for(const k in o)$(k).value=o[k]??''};
+
+function openE(e,plan){editE=e?.id||null;$('dEt').textContent=e?'Edit entry':'Log a service';$('eflag').textContent=e?.flag?'To confirm: '+e.flag+' Saving clears this.':'';
+ $('e-cat').innerHTML=CATS.map(c=>'<option>'+esc(c)+'</option>').join('');$('e-plan').innerHTML='<option value="">None</option>'+[...plans].sort((a,b)=>a.order-b.order).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');
+ const p=plans.find(x=>x.id==plan),o=last();
+ setV({'e-title':e?e.title:p?.name,'e-cat':e?.cat||p?.cat||'Engine oil','e-cost':e?.cost,'e-date':e?e.date:iso(today()),'e-km':e?e.km:o?.km,'e-note':e?.note,'e-plan':plan});
+ $('e-del').hidden=!e;$('dE').showModal()}
+$('fE').onsubmit=async v=>{v.preventDefault();
+ const old=ents.find(x=>x.id==editE),id=editE||nid('e'),km=num($('e-km').value),date=$('e-date').value||null,plan=$('e-plan').value;
+ const d={title:$('e-title').value.trim(),cat:$('e-cat').value,cost:num($('e-cost').value),date,km,note:$('e-note').value.trim(),seq:old?.seq??Math.max(0,...ents.map(e=>e.seq||0))+1,period:old?.period??(date?date.slice(0,4):String(today().getFullYear()))};
+ if(await safe(async()=>{await db.doc('entries/'+id).set(d);
+  if(plan&&(km!=null||date)){const p=plans.find(x=>x.id==plan),u={lastDate:date||p.lastDate||null,lastKm:km};if(km==null&&!date)delete u.lastKm;await db.doc('plans/'+plan).update(u)}
+  if(!old&&km!=null&&date&&(!last()||(km>last().km&&date>=last().date)))await saveOdo(km,date)})){$('dE').close();toast(plan?'Saved. The reminder starts again from here.':'Saved.')}};
+$('e-del').onclick=async()=>{const e=ents.find(x=>x.id==editE);if(e&&await safe(()=>db.doc('entries/'+e.id).delete())){$('dE').close();toast('Entry deleted.',()=>db.doc('entries/'+e.id).set(strip(e)))}};
+
+function openP(p){editP=p?.id||null;$('dPt').textContent=p?'Edit reminder':'Add a reminder';$('p-src').textContent=p?.note||'';setV({'p-name':p?.name,'p-ekm':p?.everyKm,'p-emo':p?.everyMonths,'p-lkm':p?.lastKm,'p-ldt':p?.lastDate});$('p-del').hidden=!p;$('dP').showModal()}
+$('fP').onsubmit=async v=>{v.preventDefault();const o=plans.find(x=>x.id==editP),d={name:$('p-name').value.trim(),everyKm:num($('p-ekm').value),everyMonths:num($('p-emo').value),lastKm:num($('p-lkm').value),lastDate:$('p-ldt').value||null,note:o?.note||'',cat:o?.cat||'Other',order:o?.order??99};
+ if(!d.everyKm&&!d.everyMonths){$('p-ekm').setCustomValidity('Enter km, months or both.');$('p-ekm').reportValidity();return}
+ if(await safe(()=>db.doc('plans/'+(editP||nid('p'))).set(d))){$('dP').close();toast('Reminder saved.')}};
+for(const i of['p-ekm','p-emo'])$(i).addEventListener('input',()=>$('p-ekm').setCustomValidity(''));
+$('p-del').onclick=async()=>{const p=plans.find(x=>x.id==editP);if(p&&await safe(()=>db.doc('plans/'+p.id).delete())){$('dP').close();toast('Reminder deleted.',()=>db.doc('plans/'+p.id).set(strip(p)))}};
+
+async function saveOdo(km,date,kmPerMonth){const r=reads().filter(x=>x.date<date&&x.km<=km).concat({km,date}).slice(-24),d={readings:r};if(kmPerMonth!=null)d.kmPerMonth=kmPerMonth;await db.doc('car/main').set({...(car||{}),...d})}
+function openO(){const n=reads().length>1&&rate()!=car?.kmPerMonth;setV({'o-km':last()?.km,'o-rate':Math.round(rate())});$('o-n').textContent=n?'Worked out from your readings so far.':'2,000 is an estimate from your 314,781 and 338,679 km notes. Your own readings replace it after about three weeks.';$('dO').showModal()}
+$('fO').onsubmit=async v=>{v.preventDefault();if(await safe(()=>saveOdo(num($('o-km').value),iso(today()),num($('o-rate').value)))){$('dO').close();toast('Odometer updated.')}};
+const oil=x=>safe(()=>db.doc('car/main').set({...(car||{}),oilL:Math.max(0,Math.round(((car?.oilL||0)+x)*2)/2)}));
+$('om').onclick=()=>car&&oil(-.5);$('op').onclick=()=>car&&oil(.5);
+$('odo').onclick=openO;$('add').onclick=()=>location.hash=='#fuel'?openF():openE();
+function fcalc(){const c=num($('f-cost').value),l=num($('f-l').value),p=num($('f-p').value);$('f-calc').textContent=!p?'':c!=null&&l==null?'About '+(c/p).toFixed(1)+' litres.':l!=null&&c==null?'About '+nf(l*p)+' QAR.':''}
+function openF(f){editF=f?.id||null;$('dFt').textContent=f?'Edit fill-up':'Add fill-up';const o=estOdo();
+ setV({'f-km':f?.km,'f-cost':f?.cost,'f-l':f?.litres,'f-p':f?f.price:priceFor(ym(iso(today()))).toFixed(2),'f-date':f?f.date:iso(today())});
+ $('f-km').placeholder=o?'About '+nf(o):'';$('f-full').checked=f?!!f.full:true;$('f-del').hidden=!f;fcalc();$('dF').showModal()}
+for(const i of['f-cost','f-l','f-p'])$(i).addEventListener('input',()=>{$('f-cost').setCustomValidity('');fcalc()});
+$('fF').onsubmit=async v=>{v.preventDefault();
+ const km=num($('f-km').value),p=num($('f-p').value),date=$('f-date').value;let c=num($('f-cost').value),l=num($('f-l').value);
+ if(c==null&&l==null){$('f-cost').setCustomValidity('Enter what you paid or the litres.');$('f-cost').reportValidity();return}
+ if(l==null)l=c/p;if(c==null)c=l*p;
+ const id=editF||nid('f'),d={date,km,litres:Math.round(l*100)/100,cost:Math.round(c*100)/100,price:p,full:$('f-full').checked},k=ym(date);
+ if(await safe(async()=>{await db.doc('fuel/'+id).set(d);if(prices[k]==null||Math.abs(prices[k]-p)>.001)await db.doc('prices/'+k).set({price:p});if(!last()||(km>last().km&&date>=last().date))await saveOdo(km,date)})){$('dF').close();toast('Fill-up saved. Odometer updated too.')}};
+$('f-del').onclick=async()=>{const f=fuel.find(x=>x.id==editF);if(f&&await safe(()=>db.doc('fuel/'+f.id).delete())){$('dF').close();toast('Fill-up deleted.',()=>db.doc('fuel/'+f.id).set(strip(f)))}};
+$('setp').onclick=()=>{const k=ym(iso(today()));setV({'r-m':k,'r-p':priceFor(k).toFixed(2)});$('dR').showModal()};
+$('fR').onsubmit=async v=>{v.preventDefault();if(await safe(()=>db.doc('prices/'+$('r-m').value).set({price:num($('r-p').value)}))){$('dR').close();toast('Price saved.')}};$('newplan').onclick=()=>openP();
+$('q').oninput=drawHist;$('fc').onchange=drawHist;
+document.addEventListener('click',v=>{const t=v.target.closest('[data-x],[data-e],[data-p],[data-done],[data-f],[data-fu]');if(!t)return;const D=t.dataset;
+ if('x'in D)t.closest('dialog').close();else if(D.e)openE(ents.find(e=>e.id==D.e));else if(D.p)openP(plans.find(p=>p.id==D.p));else if(D.done)openE(null,D.done);else if(D.fu)openF(fuel.find(f=>f.id==D.fu));else if(D.f){$('fc').value=D.f;$('q').value='';drawHist();location.hash='history'}});
+addEventListener('claude:export',e=>e.detail.setRows('#list',srt().map(x=>({Work:x.title,Date:x.date||per(x),Km:x.km??'',Type:x.cat,'Cost QAR':x.cost??'',Notes:x.note||''}))));
+
+
+const LS='lc-service-log-v2',Ls=[];let D=null;
+try{D=JSON.parse(localStorage.getItem(LS))}catch(x){}
+{const S0=JSON.parse(document.getElementById('seed').textContent);if(!D||typeof D!='object')D=S0;else {for(const k in S0)if(k.startsWith('prices/')&&!(k in D))D[k]=S0[k];if(D['plans/p05']?.name=='Timing belt')for(const k of['plans/p05','plans/p06','entries/s26'])if(D[k])D[k]={...D[k],...Object.fromEntries(Object.entries(S0[k]).filter(([f])=>!/^last/.test(f)))}}}
+const persist=()=>{try{localStorage.setItem(LS,JSON.stringify(D))}catch(x){toast('Could not save on this phone. Use Back up data.')}};persist();
+const fire=()=>{persist();Ls.forEach(f=>f())},snapOf=(id,d)=>({id,exists:!!d,data:()=>d?JSON.parse(JSON.stringify(d)):undefined});
+const LDB={doc:p=>({set:async v=>{D[p]=JSON.parse(JSON.stringify(v));fire()},update:async v=>{if(!D[p])throw Error('missing');Object.assign(D[p],JSON.parse(JSON.stringify(v)));fire()},delete:async()=>{delete D[p];fire()},onSnapshot:f=>{const g=()=>f(snapOf(p,D[p]));Ls.push(g);g()}}),
+ collection:c=>({onSnapshot:f=>{const g=()=>f({docs:Object.keys(D).filter(k=>k.startsWith(c+'/')&&k.split('/').length==2).map(k=>snapOf(k.split('/')[1],D[k]))});Ls.push(g);g()}})};
+const DL={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:/\.ics$/.test(filename)?'text/calendar':/\.csv$/.test(filename)?'text/csv':'application/json'})),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
+$('bk').onclick=()=>DL.save({filename:'LC-2010-backup-'+iso(today())+'.json',data:JSON.stringify(D)});
+$('rs').onchange=async v=>{const f=v.target.files[0];v.target.value='';if(!f)return;try{const x=JSON.parse(await f.text());if(!x||typeof x!='object'||!Object.keys(x).some(k=>k.startsWith('entries/')))throw 0;const old=D;D=x;fire();toast('Backup restored.',async()=>{D=old;fire()})}catch(e){toast('That file is not a backup from this app.')}};
+function sync(){
+ const bad=x=>{console.error(x);if(!got.entries)$('onote').textContent='Your log could not be loaded. Check your connection and reopen the page.'};
+ const t=setTimeout(()=>bad('timeout'),10000);
+ const col=(n,f)=>db.collection(n).onSnapshot(s=>{got[n]=1;clearTimeout(t);f(s.docs.map(d=>({...d.data(),id:d.id})));draw()},bad);
+ col('entries',a=>ents=a);col('plans',a=>plans=a);col('fuel',a=>fuel=a);col('prices',a=>{prices={};a.forEach(x=>{if(+x.price>0)prices[x.id]=+x.price})});
+ db.doc('car/main').onSnapshot(s=>{car=s.exists?s.data():null;draw()},bad)}
+async function start(st){route();draw();$('onote').textContent='Loading your log…';
+ const use=n=>Promise.resolve(n=='db'?LDB:n=='downloads'?DL:null);
+ use('downloads')?.then(dl=>{if(!dl)return;$('csv').hidden=$('ics').hidden=false;
+  const save=async(filename,data)=>{try{await dl.save({filename,data})}catch(x){toast('The file was not saved.')}};
+  $('csv').onclick=()=>{const q=v=>{v=String(v??'');if(/^[=+@-]/.test(v))v="'"+v;return'"'+v.replace(/"/g,'""')+'"'};save('LC-2010-service-log.csv','\ufeff'+[['No','Work','Date','Period','Km','Type','Cost QAR','Notes'],...srt().reverse().map(e=>[e.seq,e.title,e.date,per(e),e.km,e.cat,e.cost,e.note])].map(r=>r.map(q).join(',')).join('\r\n'))};
+  $('ics').onclick=()=>{const f=d=>iso(d).replace(/-/g,''),R=plans.map(stat).filter(r=>r.date&&r.days<3650);if(!R.length)return toast('No due dates yet. Enter your odometer first.');const x=s=>s.replace(/([\\,;])/g,'\\$1').replace(/\n/g,' ');
+   save('LC-2010-due-dates.ics',['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//LC service log//EN',...R.flatMap(r=>{const d=r.date<today()?today():r.date;return['BEGIN:VEVENT','UID:'+r.p.id+'@lc-log','DTSTAMP:'+new Date().toISOString().replace(/[-:]|\.\d+/g,''),'DTSTART;VALUE=DATE:'+f(d),'SUMMARY:'+x('LC: '+r.p.name),'DESCRIPTION:'+x(r.at),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+x(r.p.name),'TRIGGER:-P7D','END:VALARM','END:VEVENT']}),'END:VCALENDAR'].join('\r\n'))}});
+ db=await(use('db')||null);if(!db){$('onote').textContent='Your log could not be opened.';return}
+ sync();
+ if(st?.d){const go=()=>{if(!got.entries||!got.plans)return setTimeout(go,150);if(st.d=='dE')openE(ents.find(e=>e.id==st.e));else if(st.d=='dP')openP(plans.find(p=>p.id==st.p));else if(st.d=='dF')openF(fuel.find(f=>f.id==st.f));else if(st.d=='dR')$('dR').showModal();else openO();setV(st.v)};go()}}
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>{const d=document.querySelector('dialog[open]');return d?{d:d.id,e:editE,p:editP,f:editF,v:Object.fromEntries([...d.querySelectorAll('input,select,textarea')].map(x=>[x.id,x.value]))}:{}});
+hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
