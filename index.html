@@ -112,7 +112,7 @@ main{padding-top:24px}section>h2{margin-bottom:4px}
  <h2>Service history</h2><p class="mut" id="hS"></p>
  <div class="flt"><input id="q" type="search" placeholder="Search" aria-label="Search history"><select id="fc" aria-label="Type of work"></select></div>
  <div id="list"></div>
- <div class="rowb"><button id="csv" hidden>Download as CSV</button><button id="bk">Back up data</button><label class="btn" for="rs">Restore backup</label><input id="rs" type="file" accept=".json,application/json" hidden></div><p class="sm mut" style="margin-top:10px">Your log is saved on this phone, in this browser. Back it up now and then, and keep the file in iCloud or email it to yourself.</p>
+ <div class="rowb"><button id="csv" hidden>Download as CSV</button><button id="bk">Back up data</button><label class="btn" for="rs">Restore backup</label><input id="rs" type="file" accept=".json,application/json" hidden></div><p class="sm mut" style="margin-top:10px">Your log is saved on this phone, in this browser. Back it up now and then, and keep the file in iCloud or email it to yourself.</p><p class="sm mut" style="margin-top:18px">App version 24 Dec 2026, 11:35</p>
 </section>
 
 <style>
@@ -218,7 +218,7 @@ function drawDue(){
  $('drum').innerHTML=(l?String(Math.round(l.km)).padStart(6,'0'):'––––––').split('').map(c=>'<i>'+c+'</i>').join('')+'<b>km</b>';
  if(l){const n=Math.round((today()-pd(l.date))/DAY);$('onote').textContent=(n>0?'Read '+fd(pd(l.date))+'. About '+nf(o)+' km by now at '+nf(rate())+' km a month. ':'Read today. ')+(n>30?'Tap the odometer to update it.':'Tap the odometer to change it.')}
  else $('onote').textContent='Tap to enter your current odometer. The km reminders start from there.';
- {const w=$('updw');if(!l){w.innerHTML='';}else{const ts=car?.updatedAt?new Date(car.updatedAt):pd(l.date),dd=new Date(ts.getFullYear(),ts.getMonth(),ts.getDate()),n=Math.round((today()-dd)/DAY),tm=car?.updatedAt?' · '+ts.toLocaleTimeString('en-GB',{hour:'numeric',minute:'2-digit',hour12:true}):'';
+ {const w=$('updw');if(!l){w.innerHTML='';}else{const cand=[car?.updatedAt||0,pd(l.date).getTime(),...ents.map(e=>e.date?pd(e.date).getTime():0),...fuel.map(f=>f.date?pd(f.date).getTime():0),...plans.map(p=>p.lastDate?pd(p.lastDate).getTime():0)].filter(t=>t&&t<=Date.now()+DAY),best=Math.max(...cand),exact=car?.updatedAt&&car.updatedAt>=best-DAY&&new Date(car.updatedAt).toDateString()==new Date(best).toDateString()?car.updatedAt:best,ts=new Date(Math.max(best,car?.updatedAt||0)),dd=new Date(ts.getFullYear(),ts.getMonth(),ts.getDate()),n=Math.round((today()-dd)/DAY),tm=car?.updatedAt&&car.updatedAt>=best?' · '+ts.toLocaleTimeString('en-GB',{hour:'numeric',minute:'2-digit',hour12:true}):'';
   w.innerHTML='<span class="upd'+(n>30?' old':'')+'"><i></i>Last updated <span>'+esc((n==0?'Today':n==1?'Yesterday':fd(dd))+tm+(n>1?' · '+n+' days ago':''))+'</span></span>'}}
  const G=[['over','Overdue'],['soon','Due soon'],['info','Needs last service details'],['wait','Waiting for your odometer'],['ok','On track']],c=g=>S.filter(r=>r.g==g).length;
  const SYS=[['Engine','engine',p=>p.cat=='Engine'],['Oil','oil',p=>p.cat=='Engine oil'||p.cat=='Gearbox & diff'],['Brakes','brake',p=>p.cat=='Brakes'],['Tyres','tyre',p=>p.cat=='Tyres & suspension'],['A/C','ac',p=>p.cat=='Cooling & A/C'],['Battery','battery',p=>p.cat=='Electrical']],RK={over:3,soon:2,ok:1};
@@ -348,7 +348,7 @@ const LDB={doc:p=>({set:async v=>{D[p]=JSON.parse(JSON.stringify(v));fire()},upd
  collection:c=>({onSnapshot:f=>{const g=()=>f({docs:Object.keys(D).filter(k=>k.startsWith(c+'/')&&k.split('/').length==2).map(k=>snapOf(k.split('/')[1],D[k]))});Ls.push(g);g()}})};
 const DL={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:/\.ics$/.test(filename)?'text/calendar':/\.csv$/.test(filename)?'text/csv':'application/json'})),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
 $('bk').onclick=()=>DL.save({filename:'LC-2010-backup-'+iso(today())+'.json',data:JSON.stringify(D)});
-$('rs').onchange=async v=>{const f=v.target.files[0];v.target.value='';if(!f)return;try{const x=JSON.parse(await f.text());if(!x||typeof x!='object'||!Object.keys(x).some(k=>k.startsWith('entries/')))throw 0;const old=D;D=x;fire();toast('Backup restored.',async()=>{D=old;fire()})}catch(e){toast('That file is not a backup from this app.')}};
+$('rs').onchange=async v=>{const f=v.target.files[0];v.target.value='';if(!f)return;try{const x=JSON.parse(await f.text());if(!x||typeof x!='object'||!Object.keys(x).some(k=>k.startsWith('entries/')))throw 0;const old=D;D=x;if(D['car/main'])D['car/main'].updatedAt=Date.now();fire();/*restoredStamp*/toast('Backup restored.',async()=>{D=old;fire()})}catch(e){toast('That file is not a backup from this app.')}};
 fetch('prices.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j!='object')return;let ch=0;for(const[k,v]of Object.entries(j)){if(!/^\d{4}-\d{2}$/.test(k)||!(+v>0))continue;const c=D['prices/'+k];if(c?.manual||c?.price==+v)continue;D['prices/'+k]={price:+v,source:'official'};ch=1}if(ch)fire()}).catch(()=>{});
 function sync(){
  const bad=x=>{console.error(x);if(!got.entries)$('onote').textContent='Your log could not be loaded. Check your connection and reopen the page.'};
