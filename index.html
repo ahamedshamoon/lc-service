@@ -162,7 +162,7 @@ main{padding-top:24px}section>h2{margin-bottom:4px}
  <h2>Service history</h2><p class="mut" id="hS"></p>
  <div class="flt"><input id="q" type="search" placeholder="Search" aria-label="Search history"><select id="fc" aria-label="Type of work"></select></div>
  <div id="list"></div>
- <div class="rowb"><button id="csv" hidden>Download as CSV</button><button id="s-set">Sync settings</button><button id="bk">Back up data</button><label class="btn" for="rs">Restore backup</label><input id="rs" type="file" accept=".json,application/json" hidden></div><p class="sm mut" style="margin-top:10px">Your log is saved on this phone, in this browser. Back it up now and then, and keep the file in iCloud or email it to yourself.</p><p class="sm mut" style="margin-top:18px">App version 1 Jan 2027, Dunes 3D</p>
+ <div class="rowb"><button id="csv" hidden>Download as CSV</button><button id="s-set">Sync settings</button><button id="bk">Back up data</button><label class="btn" for="rs">Restore backup</label><input id="rs" type="file" accept=".json,application/json" hidden></div><p class="sm mut" style="margin-top:10px">Your log is saved on this phone, in this browser. Back it up now and then, and keep the file in iCloud or email it to yourself.</p><p class="sm mut" style="margin-top:18px">App version 1 Jan 2027, Dunes 3D, auto update</p>
 </section>
 
 <style>
@@ -539,6 +539,11 @@ $('s-off').onclick=()=>{SC={repo:SC.repo};saveSC();$('dS').close();setSt('Sync o
 addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')cloudSync()});addEventListener('online',()=>cloudSync());
 setInterval(()=>{if(document.visibilityState=='visible')cloudSync()},120000);
 setTimeout(()=>cloudSync(),600);
+/* Get a newer version of the app when there is one. Raise APPV here and v in version.json together. */
+const APPV=4;let upAt=0;
+async function checkUpdate(){if(Date.now()-upAt<20000)return;upAt=Date.now();try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const{v}=await r.json();if(!(v>APPV)||document.querySelector('dialog[open]'))return;
+ if(sessionStorage.getItem('lc-up')==v)return;sessionStorage.setItem('lc-up',v);await fetch(location.pathname,{cache:'reload'});location.reload()}catch(x){}}
+setTimeout(checkUpdate,1500);addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')checkUpdate()});setInterval(()=>{if(document.visibilityState=='visible')checkUpdate()},600000);
 window.__lc={get D(){return D},LDB};
 fetch('prices.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||typeof j!='object')return;let ch=0;for(const[k,v]of Object.entries(j)){if(!/^\d{4}-\d{2}$/.test(k)||!(+v>0))continue;const c=D['prices/'+k];if(c?.manual||c?.price==+v)continue;D['prices/'+k]={price:+v,source:'official'};ch=1}if(ch)fire()}).catch(()=>{});
 function sync(){
