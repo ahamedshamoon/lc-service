@@ -1,8 +1,8 @@
 Engine sounds used by this app
 
-sport.mp3, deep.mp3
+sport.mp3, deep.mp3, ignition.mp3
   Made for this app from a calculated twin-turbo V6. The exhaust tone uses impulse responses from Engine Simulator
-  (https://github.com/ange-yaghi/engine-sim), used under the MIT licence below. The first second also uses the recording named next.
+  (https://github.com/ange-yaghi/engine-sim), used under the MIT licence below. They also use the recording named next.
 
 start.mp3
   A real car start, edited. CC0 1.0 (public domain), from the OpenGameArt files in the "game-sound-effects" package.
